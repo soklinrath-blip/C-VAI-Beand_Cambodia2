@@ -1,0 +1,18 @@
+# Python build artifacts
+__pycache__/
+*.pyc
+build/
+dist/
+*.spec
+
+# Database and Backup files
+database.json
+Backup/
+
+# Binary executable and installer outputs
+server.exe
+Output/
+
+# OS specific files
+.DS_Store
+Thumbs.db

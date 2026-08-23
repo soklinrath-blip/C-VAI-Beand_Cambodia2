@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ប្រព័ន្ធគ្រប់គ្រងការលក់ - Sales Management System</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css">
+  
+  <!-- Icons (FontAwesome) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  
+  <!-- ChartJS Library -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <div class="app-wrapper">
+    <!-- ==========================================
+         SIDEBAR NAVIGATION
+         ========================================== -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <img id="app-logo-img" src="" style="display: none; height: 32px; width: 32px; object-fit: contain; margin-right: 12px; border-radius: 4px;">
+        <i id="app-logo-icon" class="fas fa-cash-register"></i>
+        <h1 data-translate="appName">ប្រព័ន្ធគ្រប់គ្រងការលក់</h1>
+      </div>
+      
+      <nav class="sidebar-nav">
+        <a href="#" class="active" data-view="dashboard">
+          <i class="fas fa-chart-pie"></i>
+          <span data-translate="dashboard">ផ្ទាំងគ្រប់គ្រង</span>
+        </a>
+        <a href="#" data-view="pos">
+          <i class="fas fa-shopping-cart"></i>
+          <span data-translate="pos">ផ្នែកលក់ (POS)</span>
+        </a>
+        <a href="#" data-view="products">
+          <i class="fas fa-box"></i>
+          <span data-translate="products">ផលិតផល</span>
+        </a>
+        <a href="#" data-view="customers">
+          <i class="fas fa-users"></i>
+          <span data-translate="customers">អតិថិជន</span>
+        </a>
+        <a href="#" data-view="distributors">
+          <i class="fas fa-truck-loading"></i>
+          <span data-translate="distributors">ដេប៉ូ/តំណាងចែកចាយ</span>
+        </a>
+        <a href="#" data-view="deliveries">
+          <i class="fas fa-shipping-fast"></i>
+          <span data-translate="deliveries">គ្រប់គ្រងការដឹកជញ្ជូន</span>
+        </a>
+        <a href="#" data-view="reports">
+          <i class="fas fa-file-invoice-dollar"></i>
+          <span data-translate="reports">របាយការណ៍</span>
+        </a>
+        <a href="#" data-view="settings">
+          <i class="fas fa-cog"></i>
+          <span data-translate="settings">ការកំណត់</span>
+        </a>
+      </nav>
+      
+      <div class="sidebar-lang-panel">
+        <span>Language:</span>
+        <div class="lang-buttons">
+          <button id="lang-kh-btn" class="btn-lang active">KH</button>
+          <button id="lang-en-btn" class="btn-lang">EN</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ==========================================
+         MAIN CONTENT AREA
+         ========================================== -->
+    <main class="main-content">
+      <!-- HEADER -->
+      <header class="top-header">
+        <button class="btn-mobile-toggle" id="mobile-menu-toggle">
+          <i class="fas fa-bars"></i>
+        </button>
+        <div class="top-header-title">
+          <h2 id="top-title" data-translate="appName">ប្រព័ន្ធគ្រប់គ្រងការលក់</h2>
+        </div>
+        <div class="header-meta">
+          <div class="date-badge" id="live-clock">
+            <!-- Clock populated via JS -->
+            Loading...
+          </div>
+        </div>
+      </header>
+
+      <!-- VIEW PANELS -->
+      <div class="view-panel-container">
+        
+        <!-- 1. VIEW: DASHBOARD -->
+        <section id="view-dashboard" class="view-panel active">
+          <!-- Low Stock Warning Alert Banner -->
+          <div class="db-alert-banner" id="db-stock-alert-banner" style="display: none;">
+            <i class="fas fa-exclamation-triangle"></i>
+            <span class="alert-message"></span>
+          </div>
+
+          <!-- KPI Metric Cards Grid -->
+          <div class="db-metrics-grid">
+            <div class="card metric-card">
+              <div class="metric-icon-box revenue-box">
+                <i class="fas fa-dollar-sign"></i>
+              </div>
+              <div class="metric-details">
+                <span data-translate="totalRevenue">ចំណូលសរុប</span>
+                <h3 id="db-revenue-usd">$0.00</h3>
+                <div class="currency-sub" id="db-revenue-khr">0 ៛</div>
+              </div>
+            </div>
+            
+            <div class="card metric-card">
+              <div class="metric-icon-box sales-box">
+                <i class="fas fa-shopping-bag"></i>
+              </div>
+              <div class="metric-details">
+                <span data-translate="totalSales">ប្រតិបត្តិការលក់</span>
+                <h3 id="db-sales-count">0</h3>
+              </div>
+            </div>
+            
+            <div class="card metric-card">
+              <div class="metric-icon-box stock-box">
+                <i class="fas fa-exclamation-circle"></i>
+              </div>
+              <div class="metric-details">
+                <span data-translate="lowStockAlerts">ការព្រមានស្តុកទាប</span>
+                <h3 id="db-low-stock">0</h3>
+              </div>
+            </div>
+            
+            <div class="card metric-card">
+              <div class="metric-icon-box customers-box">
+                <i class="fas fa-user-friends"></i>
+              </div>
+              <div class="metric-details">
+                <span data-translate="activeCustomers">អតិថិជនសកម្ម</span>
+                <h3 id="db-active-customers">0</h3>
+              </div>
+            </div>
+          </div>
+
+          <!-- Charts Section Grid -->
+          <div class="db-charts-grid">
+            <div class="card">
+              <div class="card-title">
+                <span data-translate="salesTrend">និន្នាការនៃការលក់</span>
+                <i class="fas fa-chart-line text-muted"></i>
+              </div>
+              <div class="chart-wrapper">
+                <canvas id="salesTrendChart"></canvas>
+              </div>
+            </div>
+            
+            <div class="card">
+              <div class="card-title">
+                <span data-translate="productCategories">ប្រភេទផលិតផលលក់ដាច់</span>
+                <i class="fas fa-chart-pie text-muted"></i>
+              </div>
+              <div class="chart-wrapper">
+                <canvas id="categoryChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tables Section Grid -->
+          <div class="db-tables-grid">
+            <div class="card">
+              <div class="card-title">
+                <span data-translate="recentSales">ប្រតិបត្តិការថ្មីៗ</span>
+                <i class="fas fa-receipt text-muted"></i>
+              </div>
+              <div class="table-responsive">
+                <table class="table-custom">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th data-translate="customers">អតិថិជន</th>
+                      <th data-translate="date">កាលបរិច្ឆេទ</th>
+                      <th data-translate="amount">សរុប</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="db-recent-sales-tbody">
+                    <!-- Populated dynamically via JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">
+                <span data-translate="topSelling">ផលិតផលលក់ដាច់បំផុត</span>
+                <i class="fas fa-award text-muted"></i>
+              </div>
+              <div class="table-responsive">
+                <table class="table-custom">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th data-translate="productName">ឈ្មោះផលិតផល</th>
+                      <th data-translate="qty">ចំនួនលក់បាន</th>
+                      <th data-translate="price">តម្លៃ</th>
+                    </tr>
+                  </thead>
+                  <tbody id="db-top-products-tbody">
+                    <!-- Populated dynamically via JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. VIEW: POINT OF SALE (POS) -->
+        <section id="view-pos" class="view-panel">
+          <div class="pos-layout">
+            
+            <!-- Left Side: Catalog selection -->
+            <div class="pos-catalog-panel">
+              <div class="pos-search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" class="form-control" id="pos-search" data-translate-placeholder="searchProduct" placeholder="ស្វែងរកផលិតផលតាមឈ្មោះ ឬបាកូដ...">
+              </div>
+              
+              <!-- Categories pills -->
+              <div class="pos-categories-scroll" id="pos-categories-list">
+                <!-- Populated dynamically via JS -->
+              </div>
+              
+              <!-- Product listing scroll area -->
+              <div class="pos-products-scroll">
+                <div class="pos-products-grid" id="pos-products-grid">
+                  <!-- Populated dynamically via JS -->
+                </div>
+              </div>
+            </div>
+            
+            <!-- Right Side: Shopping Cart -->
+            <div class="pos-cart-panel">
+              <div class="pos-cart-header">
+                <h3><i class="fas fa-shopping-basket"></i> <span data-translate="cart">កន្ត្រកទំនិញ</span></h3>
+                <button class="btn btn-secondary btn-icon" id="btn-pos-clear" data-translate-title="clearCart" title="សម្អាតកន្ត្រក">
+                  <i class="fas fa-trash-restore-alt"></i>
+                </button>
+              </div>
+              
+              <!-- Scrollable cart items list -->
+              <div class="pos-cart-items-scroll" id="pos-cart-items">
+                <!-- Populated dynamically via JS -->
+              </div>
+              
+              <!-- Billing parameters & summary -->
+              <div class="pos-cart-summary">
+                <!-- Customer selection input -->
+                <div class="form-group" style="margin-bottom: 12px;">
+                  <select class="form-control" id="pos-customer-select">
+                    <!-- Loaded dynamically via JS -->
+                  </select>
+                </div>
+                
+                <!-- Payment Method (shown only when distributor is selected) -->
+                <div class="form-group" id="pos-pay-method-group" style="margin-bottom: 12px; display: none;">
+                  <label for="pos-pay-method" style="display: block; font-size: 13px; font-weight: 600; color: var(--text-muted); margin-bottom: 8px;">វិធីទូទាត់ប្រាក់ (Payment Method)</label>
+                  <select class="form-control" id="pos-pay-method">
+                    <option value="cash" selected>ប្រាក់សុទ្ធ (Cash)</option>
+                    <option value="credit">ជំពាក់ (On Credit)</option>
+                  </select>
+                </div>
+                
+                <!-- Payment Status Selector -->
+                <div class="form-group" id="pos-payment-status-group" style="margin-bottom: 12px;">
+                  <label for="pos-payment-status" style="display: block; font-size: 13px; font-weight: 600; color: var(--text-muted); margin-bottom: 8px;" data-translate="paymentStatus">ស្ថានភាពបង់ប្រាក់</label>
+                  <select class="form-control" id="pos-payment-status">
+                    <option value="paid" data-translate="paid" selected>បានទូទាត់ (Paid)</option>
+                    <option value="unpaid" data-translate="unpaid">មិនទាន់ទូទាត់ (Unpaid / COD)</option>
+                  </select>
+                </div>
+                
+                <!-- Needs Delivery Checkbox with Chevron Toggle -->
+                <div style="margin-top: 12px; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+                  <div style="display: flex; align-items: center; gap: 8px;">
+                    <input type="checkbox" id="pos-needs-delivery-checkbox" style="width: 16px; height: 16px; cursor: pointer;">
+                    <label for="pos-needs-delivery-checkbox" style="font-size: 13px; font-weight: 600; cursor: pointer; color: var(--text-muted);">ត្រូវការដឹកជញ្ជូន? (Requires Delivery)</label>
+                  </div>
+                  <button type="button" id="pos-delivery-toggle-btn" class="btn btn-icon" style="background: transparent; border: none; color: var(--text-muted); cursor: pointer; padding: 2px 8px; display: none;">
+                    <i class="fas fa-chevron-down" id="pos-delivery-toggle-icon"></i>
+                  </button>
+                </div>
+                
+                <!-- Delivery Information Form (Collapsed by default) -->
+                <div id="pos-delivery-form" style="display: none; background: rgba(255, 255, 255, 0.05); padding: 12px; border-radius: 8px; margin-bottom: 12px; border: 1px solid rgba(255, 255, 255, 0.1);">
+                  <h4 style="margin-top: 0; margin-bottom: 8px; font-size: 13px; text-transform: uppercase; color: var(--accent-light);"><i class="fas fa-shipping-fast"></i> ព័ត៌មានដឹកជញ្ជូន (Shipping Info)</h4>
+                  <div class="form-group" style="margin-bottom: 8px;">
+                    <input type="text" class="form-control" id="pos-del-name" placeholder="ឈ្មោះអ្នកទទួល (Recipient Name)">
+                  </div>
+                  <div class="form-group" style="margin-bottom: 8px;">
+                    <input type="text" class="form-control" id="pos-del-phone" placeholder="លេខទូរស័ព្ទ (Phone Number)">
+                  </div>
+                  <div class="form-group" style="margin-bottom: 8px;">
+                    <input type="text" class="form-control" id="pos-del-address" placeholder="អាសយដ្ឋានដឹកជញ្ជូន (Address)">
+                  </div>
+                  <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 8px;">
+                    <div class="form-group" style="margin-bottom: 0;">
+                      <input type="text" class="form-control" id="pos-del-carrier" placeholder="ក្រុមហ៊ុនដឹក (Carrier)">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                      <input type="number" step="0.01" class="form-control" id="pos-delivery-fee-input" value="0" placeholder="ថ្លៃដឹក ($)">
+                    </div>
+                  </div>
+                </div>
+                
+                <!-- Calculations rows -->
+                <div class="pos-summary-row">
+                  <span data-translate="subtotal">តម្លៃសរុប</span>
+                  <span id="pos-summary-subtotal">$0.00</span>
+                </div>
+                
+                <!-- Discount Input Percentage row -->
+                <div class="pos-summary-row" style="align-items: center; margin-bottom: 6px;">
+                  <span data-translate="discount">បញ្ចុះតម្លៃ (%)</span>
+                  <div style="display: flex; align-items: center; gap: 8px; width: 100px;">
+                    <input type="number" class="form-control" id="pos-discount-input" min="0" max="100" value="0" style="padding: 6px 10px; text-align: center;">
+                    <span>%</span>
+                  </div>
+                </div>
+                
+                <div class="pos-summary-row" style="margin-bottom: 6px;">
+                  <span><span data-translate="discount">បញ្ចុះតម្លៃ</span> ($)</span>
+                  <span id="pos-summary-discount">-$0.00</span>
+                </div>
+                
+                <div class="pos-summary-row">
+                  <span data-translate="tax">ពន្ធ (VAT 10%)</span>
+                  <span id="pos-summary-tax">$0.00</span>
+                </div>
+                
+                <div class="pos-summary-row" style="margin-bottom: 6px;">
+                  <span data-translate="deliveryFee">ថ្លៃដឹកជញ្ជូន</span>
+                  <span id="pos-summary-delivery">$0.00</span>
+                </div>
+                
+                <div class="pos-summary-row total">
+                  <span data-translate="totalPayable">ទឹកប្រាក់ត្រូវបង់</span>
+                  <div>
+                    <span id="pos-total-usd" class="text-success">$0.00</span>
+                    <span id="pos-total-khr" class="total-khr">0 ៛</span>
+                  </div>
+                </div>
+                
+                <!-- Cash Received Inputs -->
+                <div class="form-group" style="margin-bottom: 12px;">
+                  <label for="pos-cash-received" data-translate="cashReceived">ប្រាក់ទទួលបាន ($)</label>
+                  <input type="number" step="0.01" class="form-control" id="pos-cash-received" placeholder="0.00">
+                </div>
+                
+                <div class="pos-summary-row" style="margin-bottom: 6px;">
+                  <span data-translate="changeReturn">ប្រាក់អាប់ ($)</span>
+                  <span id="pos-change-usd">-</span>
+                </div>
+                <div class="pos-summary-row" style="margin-bottom: 12px;">
+                  <span data-translate="changeReturn">ប្រាក់អាប់ (៛)</span>
+                  <span id="pos-change-khr">-</span>
+                </div>
+                
+                <!-- Checkout buttons -->
+                <div class="pos-checkout-actions">
+                  <button class="btn btn-success" id="btn-pos-checkout">
+                    <i class="fas fa-wallet"></i>
+                    <span data-translate="checkout">ទូទាត់ប្រាក់</span>
+                  </button>
+                </div>
+                <div style="text-align: center; margin-top: 8px;">
+                  <small class="text-muted" id="pos-exchange-rate-text">អត្រាប្តូរប្រាក់៖ $1 = 4100 ៛</small>
+                </div>
+              </div>
+            </div>
+            
+          </div>
+        </section>
+
+        <!-- 3. VIEW: PRODUCTS CATALOG -->
+        <section id="view-products" class="view-panel">
+          <div class="view-actions-bar">
+            <div class="filter-group">
+              <input type="text" class="form-control" id="product-search" data-translate-placeholder="searchProduct" placeholder="ស្វែងរកផលិតផលតាមឈ្មោះ ឬបាកូដ...">
+              <select class="form-control" id="product-filter-category">
+                <option value="" data-translate="allCategories">គ្រប់ប្រភេទ</option>
+              </select>
+            </div>
+            <div>
+              <button class="btn btn-primary" onclick="openAddProductModal()">
+                <i class="fas fa-plus"></i>
+                <span data-translate="addNewProduct">បន្ថែមផលិតផលថ្មី</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Products Table -->
+          <div class="card">
+            <div class="table-responsive">
+              <table class="table-custom">
+                <thead>
+                  <tr>
+                    <th data-translate="productCode">កូដផលិតផល</th>
+                    <th data-translate="productName">ឈ្មោះផលិតផល</th>
+                    <th data-translate="category">ប្រភេទ</th>
+                    <th data-translate="costPrice">តម្លៃដើម</th>
+                    <th data-translate="sellingPrice">តម្លៃលក់</th>
+                    <th data-translate="wholesalePrice">តម្លៃលក់ដុំ</th>
+                    <th data-translate="stockQty">ចំនួនក្នុងស្តុក</th>
+                    <th data-translate="alertQty">កម្រិតព្រមានស្តុក</th>
+                    <th data-translate="actions">សកម្មភាព</th>
+                  </tr>
+                </thead>
+                <tbody id="products-tbody">
+                  <!-- Populated dynamically via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. VIEW: CUSTOMERS CRM -->
+        <section id="view-customers" class="view-panel">
+          <div class="view-actions-bar">
+            <div class="filter-group">
+              <input type="text" class="form-control" id="customer-search" placeholder="ស្វែងរកអតិថិជនតាមឈ្មោះ ឬលេខទូរស័ព្ទ..." style="max-width: 320px;">
+              <select class="form-control" id="customer-filter-status" style="max-width: 220px;">
+                <option value="" data-translate="allStatuses">គ្រប់ស្ថានភាពសកម្មភាព</option>
+                <option value="active" data-translate="statusActive">សកម្ម (Active)</option>
+                <option value="inactive7" data-translate="statusInactive7">អសកម្ម > 7 ថ្ងៃ</option>
+                <option value="inactive15" data-translate="statusInactive15">អសកម្ម > 15 ថ្ងៃ</option>
+                <option value="inactive30" data-translate="statusInactive30">អសកម្ម > 30 ថ្ងៃ</option>
+                <option value="never" data-translate="statusNever">មិនធ្លាប់ទិញ</option>
+              </select>
+            </div>
+            <div>
+              <button class="btn btn-primary" onclick="openAddCustomerModal()">
+                <i class="fas fa-user-plus"></i>
+                <span data-translate="addNewCustomer">បន្ថែមអតិថិជនថ្មី</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Customers Table -->
+          <div class="card">
+            <div class="table-responsive">
+              <table class="table-custom">
+                <thead>
+                  <tr>
+                    <th>Customer ID</th>
+                    <th data-translate="customerName">ឈ្មោះអតិថិជន</th>
+                    <th data-translate="phone">លេខទូរស័ព្ទ</th>
+                    <th data-translate="deliveryLocation">ទីតាំងដឹកជញ្ជូន</th>
+                    <th data-translate="address">អាសយដ្ឋាន</th>
+                    <th data-translate="lastActive">សកម្មភាពចុងក្រោយ</th>
+                    <th data-translate="totalPurchased">ចំនួនទិញសរុប</th>
+                    <th data-translate="actions">សកម្មភាព</th>
+                  </tr>
+                </thead>
+                <tbody id="customers-tbody">
+                  <!-- Populated dynamically via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4.1. VIEW: DISTRIBUTORS / DEPOTS -->
+        <section id="view-distributors" class="view-panel">
+          <div class="view-actions-bar">
+            <div class="filter-group">
+              <input type="text" class="form-control" id="distributor-search" placeholder="ស្វែងរកដេប៉ូតាមឈ្មោះ ឬលេខទូរស័ព្ទ..." style="max-width: 320px;">
+            </div>
+            <div>
+              <button class="btn btn-primary" onclick="openAddDistributorModal()">
+                <i class="fas fa-truck-loading"></i>
+                <span data-translate="addNewDistributor">បន្ថែមដេប៉ូថ្មី</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Distributors Table -->
+          <div class="card">
+            <div class="table-responsive">
+              <table class="table-custom">
+                <thead>
+                  <tr>
+                    <th>Distributor ID</th>
+                    <th data-translate="distributorName">ឈ្មោះដេប៉ូ/តំណាងចែកចាយ</th>
+                    <th data-translate="contactPerson">អ្នកទទួលខុសត្រូវ</th>
+                    <th data-translate="phone">លេខទូរស័ព្ទ</th>
+                    <th data-translate="address">អាសយដ្ឋាន</th>
+                    <th data-translate="creditLimit">ដែនកំណត់ឥណទាន</th>
+                    <th data-translate="currentDebt">បំណុលបច្ចុប្បន្ន</th>
+                    <th data-translate="actions">សកម្មភាព</th>
+                  </tr>
+                </thead>
+                <tbody id="distributors-tbody">
+                  <!-- Populated dynamically via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4.2. VIEW: DELIVERIES / SHIPPING TRACKER -->
+        <section id="view-deliveries" class="view-panel">
+          <!-- Delivery KPI Statistics counter widgets -->
+          <div class="db-metrics-grid" style="margin-bottom: 24px;">
+            <div class="card metric-card">
+              <div class="metric-icon-box settings-box" style="background: rgba(255, 193, 7, 0.1); color: #ffc107;">
+                <i class="fas fa-box"></i>
+              </div>
+              <div class="metric-details">
+                <span data-translate="statusPending">កំពុងរៀបចំ</span>
+                <h3 id="del-stat-pending">0</h3>
+              </div>
+            </div>
+            <div class="card metric-card">
+              <div class="metric-icon-box sales-box">
+                <i class="fas fa-shipping-fast"></i>
+              </div>
+              <div class="metric-details">
+                <span data-translate="statusInTransit">កំពុងដឹកជញ្ជូន</span>
+                <h3 id="del-stat-transit">0</h3>
+              </div>
+            </div>
+            <div class="card metric-card">
+              <div class="metric-icon-box revenue-box">
+                <i class="fas fa-check-circle"></i>
+              </div>
+              <div class="metric-details">
+                <span data-translate="statusDelivered">បានដឹកជញ្ជូន</span>
+                <h3 id="del-stat-delivered">0</h3>
+              </div>
+            </div>
+          </div>
+
+          <div class="view-actions-bar">
+            <div class="filter-group">
+              <input type="text" class="form-control" id="delivery-search" placeholder="ស្វែងរកការដឹកជញ្ជូន (ឈ្មោះ លេខទូរស័ព្ទ លេខកូដតាមដាន)..." style="max-width: 380px;">
+            </div>
+          </div>
+
+          <!-- Deliveries Table -->
+          <div class="card">
+            <div class="table-responsive">
+              <table class="table-custom">
+                <thead>
+                  <tr>
+                    <th>Delivery ID</th>
+                    <th>Invoice ID</th>
+                    <th data-translate="recipientName">ឈ្មោះអ្នកទទួល</th>
+                    <th data-translate="deliveryAddress">អាសយដ្ឋានដឹកជញ្ជូន</th>
+                    <th data-translate="deliveryPartner">ក្រុមហ៊ុនដឹកជញ្ជូន</th>
+                    <th data-translate="trackingNo">លេខកូដតាមដានទំនិញ</th>
+                    <th data-translate="deliveryFee">ថ្លៃដឹក</th>
+                    <th data-translate="estDeliveryDate">ថ្ងៃដឹកប៉ាន់ស្មាន</th>
+                    <th data-translate="deliveryStatus">ស្ថានភាពដឹក</th>
+                    <th data-translate="actions">សកម្មភាព</th>
+                  </tr>
+                </thead>
+                <tbody id="deliveries-tbody">
+                  <!-- Populated dynamically via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. VIEW: SALES REPORTS -->
+        <section id="view-reports" class="view-panel">
+          <div class="view-actions-bar" style="flex-wrap: wrap;">
+            <div class="filter-group" style="flex-wrap: wrap; gap: 16px;">
+              <input type="text" class="form-control" id="report-search" data-translate-placeholder="searchReceipt" placeholder="ស្វែងរកតាមលេខវិក្កយបត្រ...">
+              
+              <div class="date-filter-group">
+                <span data-translate="startDate">ចាប់ផ្តើម</span>
+                <input type="date" class="form-control" id="report-start-date">
+                <span data-translate="endDate">បញ្ចប់</span>
+                <input type="date" class="form-control" id="report-end-date">
+              </div>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button class="btn btn-secondary" id="btn-export-csv">
+                <i class="fas fa-file-csv text-success"></i>
+                <span data-translate="exportCSV">នាំចេញជា CSV</span>
+              </button>
+              <button class="btn btn-primary" id="btn-print-report">
+                <i class="fas fa-print"></i>
+                <span data-translate="printReport">បោះពុម្ពរបាយការណ៍</span>
+              </button>
+              <button class="btn btn-info" id="btn-save-report-img">
+                <i class="fas fa-image"></i>
+                <span data-translate="saveReportImage">រក្សាទុករូបភាព</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Capture area including metrics summary cards and tabular log -->
+          <div id="reports-capture-area" style="background: var(--bg-main); padding: 16px; border-radius: 12px; border: 1px solid var(--border-color);">
+            <!-- Report KPI Summary Cards -->
+            <div class="db-metrics-grid" style="margin-bottom: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;">
+              <div class="card metric-card">
+                <div class="metric-icon-box revenue-box">
+                  <i class="fas fa-dollar-sign"></i>
+                </div>
+                <div class="metric-details">
+                  <span data-translate="totalRevenue">ចំណូលសរុប (ចម្រោះ)</span>
+                  <h3 id="report-summary-revenue">$0.00</h3>
+                </div>
+              </div>
+              <div class="card metric-card">
+                <div class="metric-icon-box sales-box">
+                  <i class="fas fa-shopping-bag"></i>
+                </div>
+                <div class="metric-details">
+                  <span data-translate="totalSales">ប្រតិបត្តិការលក់ (ចម្រោះ)</span>
+                  <h3 id="report-summary-count">0</h3>
+                </div>
+              </div>
+              <div class="card metric-card">
+                <div class="metric-icon-box stock-box">
+                  <i class="fas fa-undo"></i>
+                </div>
+                <div class="metric-details">
+                  <span>បង្វិលប្រាក់វិញ (Refunds)</span>
+                  <h3 id="report-summary-refunds">0</h3>
+                </div>
+              </div>
+            </div>
+
+            <!-- Transaction List Table -->
+            <div class="card" style="margin-top: 0;">
+              <div class="table-responsive">
+                <table class="table-custom">
+                  <thead>
+                    <tr>
+                      <th>Invoice ID</th>
+                      <th data-translate="date">កាលបរិច្ឆេទ</th>
+                      <th data-translate="customers">អតិថិជន</th>
+                      <th data-translate="amount">តម្លៃសរុប (USD)</th>
+                      <th data-translate="amount">តម្លៃសរុប (KHR)</th>
+                      <th data-translate="paymentStatus">ស្ថានភាពបង់ប្រាក់</th>
+                      <th>Status</th>
+                      <th data-translate="actions">សកម្មភាព</th>
+                    </tr>
+                  </thead>
+                  <tbody id="reports-tbody">
+                    <!-- Populated dynamically via JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. VIEW: SETTINGS -->
+        <section id="view-settings" class="view-panel">
+          <div class="db-charts-grid" style="grid-template-columns: 1fr 1fr;">
+            
+            <!-- Shop Profile Settings -->
+            <div class="card">
+              <div class="card-title">
+                <span data-translate="shopSettings">ការកំណត់ព័ត៌មានហាង</span>
+                <i class="fas fa-store text-muted"></i>
+              </div>
+              <form id="settings-form">
+                <div class="form-group">
+                  <label data-translate="shopLogo">រូបភាពឡូហ្គោហាង/ក្រុមហ៊ុន</label>
+                  <input type="file" id="set-shop-logo-file" class="form-control" accept="image/*" style="padding-top: 8px;">
+                  <img id="set-shop-logo-preview" src="" style="width: 120px; height: 120px; object-fit: contain; margin-top: 10px; display: none; border: 1px solid var(--border-color); padding: 4px; border-radius: 4px; background: #fff;">
+                </div>
+                <div class="form-group">
+                  <label for="set-shop-name" data-translate="shopName">ឈ្មោះហាង</label>
+                  <input type="text" class="form-control" id="set-shop-name" required>
+                </div>
+                <div class="form-group">
+                  <label for="set-shop-phone" data-translate="shopPhone">លេខទូរស័ព្ទហាង</label>
+                  <input type="text" class="form-control" id="set-shop-phone" required>
+                </div>
+                <div class="form-group">
+                  <label for="set-shop-address" data-translate="shopAddress">អាសយដ្ឋានហាង</label>
+                  <textarea class="form-control" id="set-shop-address" rows="3" required style="resize: none;"></textarea>
+                </div>
+                <div class="form-group">
+                  <label for="set-receipt-footer" data-translate="receiptFooter">សារកន្ទុយវិក្កយបត្រ</label>
+                  <input type="text" class="form-control" id="set-receipt-footer">
+                </div>
+                
+                <div class="form-group">
+                  <label for="set-exchange-rate" data-translate="exchangeRate">អត្រាប្តូរប្រាក់ (1$ = ? ៛)</label>
+                  <input type="number" class="form-control" id="set-exchange-rate" min="1" required>
+                </div>
+
+                <!-- KHQR Billing Settings -->
+                <div style="border-top: 1px dashed var(--border-color); margin-top: 20px; padding-top: 20px; margin-bottom: 20px;">
+                  <h4 style="font-size: 14px; font-weight: 600; color: var(--text-primary); margin-bottom: 16px;" data-translate="khqrSettings">ការកំណត់ទូទាត់ប្រាក់ KHQR</h4>
+                  
+                  <div style="margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+                    <input type="checkbox" id="set-khqr-enabled" style="width: 16px; height: 16px; cursor: pointer;">
+                    <label for="set-khqr-enabled" style="font-size: 13px; font-weight: 600; cursor: pointer; color: var(--text-muted);" data-translate="showKhqrOnInvoice">បង្ហាញ KHQR លើវិក្កយបត្រ</label>
+                  </div>
+                  
+                  <div class="form-group">
+                    <label for="set-khqr-name" data-translate="bankAccountName">ឈ្មោះគណនីធនាគារ</label>
+                    <input type="text" class="form-control" id="set-khqr-name" placeholder="ឧ. SOKH CHEA">
+                  </div>
+                  
+                  <div class="form-group">
+                    <label for="set-khqr-number" data-translate="bankAccountNumber">លេខគណនីធនាគារ</label>
+                    <input type="text" class="form-control" id="set-khqr-number" placeholder="ឧ. 012 345 678">
+                  </div>
+                  
+                  <div class="form-group">
+                    <label data-translate="uploadQrCode">ជ្រើសរើសរូបភាព QR Code</label>
+                    <input type="file" id="set-khqr-file" class="form-control" accept="image/*" style="padding-top: 8px;">
+                    <img id="set-khqr-preview" src="" style="width: 120px; height: 120px; object-fit: contain; margin-top: 10px; display: none; border: 1px solid var(--border-color); padding: 4px; border-radius: 4px; background: #fff;">
+                  </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                  <i class="fas fa-save"></i>
+                  <span data-translate="save">រក្សាទុកការកំណត់</span>
+                </button>
+              </form>
+            </div>
+
+            <!-- Database Backup and Restore tools -->
+            <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+              <div>
+                <div class="card-title">
+                  <span data-translate="dataManagement">ការគ្រប់គ្រងទិន្នន័យ</span>
+                  <i class="fas fa-database text-muted"></i>
+                </div>
+                <p class="text-muted" style="font-size: 14px; margin-bottom: 24px; line-height: 1.6;">
+                  សូមប្រើប្រាស់មុខងារខាងក្រោមដើម្បីបម្រុងទុកទិន្នន័យផលិតផល អតិថិជន និងប្រតិបត្តិការលក់ទាំងអស់ ឬស្តារពួកវាឡើងវិញពីឯកសារ JSON។
+                </p>
+                
+                <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px;">
+                  <button class="btn btn-secondary" id="btn-backup-db" style="justify-content: flex-start;">
+                    <i class="fas fa-download text-primary"></i>
+                    <span data-translate="backupData">ទាញយកទិន្នន័យបម្រុងទុក (Backup)</span>
+                  </button>
+                  
+                  <button class="btn btn-secondary" id="btn-restore-db" style="justify-content: flex-start;">
+                    <i class="fas fa-upload text-success"></i>
+                    <span data-translate="restoreData">ស្តារទិន្នន័យឡើងវិញ (Restore)</span>
+                  </button>
+                  <input type="file" id="db-restore-file" style="display: none;" accept=".json">
+                </div>
+              </div>
+              
+              <div style="border-top: 1px solid var(--border-color); padding-top: 24px;">
+                <h4 style="font-size: 14px; font-weight: 600; color: var(--danger); margin-bottom: 12px;">ប្រយ័ត្ន! (Danger Zone)</h4>
+                <div style="display: flex; gap: 12px;">
+                  <button class="btn btn-secondary" id="btn-demo-db" style="border-color: rgba(245, 158, 11, 0.3);">
+                    <i class="fas fa-sync-alt text-warning"></i>
+                    <span data-translate="loadDemoData">ទិន្នន័យសាកល្បង</span>
+                  </button>
+                  <button class="btn btn-danger" id="btn-reset-db">
+                    <i class="fas fa-trash-alt"></i>
+                    <span data-translate="clearAllData">លុបទិន្នន័យទាំងអស់</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+            
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ==========================================
+       MODALS PANEL (DIALOG POPUPS)
+       ========================================== -->
+  
+  <!-- A. MODAL: ADD/EDIT PRODUCT -->
+  <div class="modal" id="modal-product">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="product-modal-title" data-translate="addNewProduct">បន្ថែមផលិតផលថ្មី</h3>
+        <button class="modal-close-btn">&times;</button>
+      </div>
+      <form id="product-form">
+        <div class="modal-body">
+          <!-- Product Image Upload & Preview -->
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label for="prod-image-input" data-translate="productImage" style="display: block; font-size: 13px; font-weight: 600; color: var(--text-muted); margin-bottom: 8px;">រូបភាពផលិតផល</label>
+            <div style="display: flex; align-items: center; gap: 16px;">
+              <div id="prod-img-preview-box" style="width: 54px; height: 54px; border-radius: 8px; border: 1px solid var(--border-color); display: flex; align-items: center; justify-content: center; overflow: hidden; background: rgba(255,255,255,0.03); flex-shrink: 0;">
+                <i class="fas fa-box" id="prod-img-preview-placeholder" style="font-size: 20px; opacity: 0.3;"></i>
+                <img id="prod-img-preview" src="" alt="Preview" style="width: 100%; height: 100%; object-fit: cover; display: none;">
+              </div>
+              <input type="file" id="prod-image-input" accept="image/*" class="form-control" style="padding: 10px; height: auto;">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="prod-code" data-translate="productCode">កូដផលិតផល (SKU)</label>
+            <input type="text" class="form-control" id="prod-code" required>
+          </div>
+          <div class="form-group">
+            <label for="prod-name" data-translate="productName">ឈ្មោះផលិតផល</label>
+            <input type="text" class="form-control" id="prod-name" required>
+          </div>
+          <div class="form-group">
+            <label for="prod-category" data-translate="category">ប្រភេទផលិតផល</label>
+            <input type="text" class="form-control" id="prod-category" placeholder="Drinks, Food, Groceries..." required>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px;">
+            <div class="form-group">
+              <label for="prod-cost" data-translate="costPrice">តម្លៃដើម ($)</label>
+              <input type="number" step="0.01" class="form-control" id="prod-cost" required>
+            </div>
+            <div class="form-group">
+              <label for="prod-selling" data-translate="sellingPrice">តម្លៃលក់ ($)</label>
+              <input type="number" step="0.01" class="form-control" id="prod-selling" required>
+            </div>
+            <div class="form-group">
+              <label for="prod-wholesale" data-translate="wholesalePrice">តម្លៃលក់ដុំ ($)</label>
+              <input type="number" step="0.01" class="form-control" id="prod-wholesale" required>
+            </div>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <div class="form-group">
+              <label for="prod-stock" data-translate="stockQty">ចំនួនក្នុងស្តុក</label>
+              <input type="number" class="form-control" id="prod-stock" required>
+            </div>
+            <div class="form-group">
+              <label for="prod-alert" data-translate="alertQty">កម្រិតព្រមានស្តុក</label>
+              <input type="number" class="form-control" id="prod-alert" value="5" required>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-close-modal" data-translate="cancel">បោះបង់</button>
+          <button type="submit" class="btn btn-primary" data-translate="save">រក្សាទុក</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- B. MODAL: QUICK STOCK ADJUSTMENT -->
+  <div class="modal" id="modal-stock-adjust">
+    <div class="modal-content" style="max-width: 400px;">
+      <div class="modal-header">
+        <h3 data-translate="quickStock">បន្ថែមស្តុកលឿន</h3>
+        <button class="modal-close-btn">&times;</button>
+      </div>
+      <form id="stock-adjust-form">
+        <div class="modal-body">
+          <p style="margin-bottom: 16px; font-size: 14px;">
+            ផលិតផល៖ <strong id="stock-adjust-prod-name"></strong><br>
+            ស្តុកបច្ចុប្បន្ន៖ <strong id="stock-adjust-current-qty" class="text-success"></strong>
+          </p>
+          <div class="form-group">
+            <label for="stock-adjust-amt" data-translate="qty">ចំនួនត្រូវបន្ថែម/បន្ថយ</label>
+            <input type="number" class="form-control" id="stock-adjust-amt" placeholder="ឧទាហរណ៍៖ 10 ឬ -5" required>
+            <small class="text-muted" style="margin-top: 4px; display: block;">វាយតម្លៃបូក (+) ដើម្បីបន្ថែម ឬ ដក (-) ដើម្បីកាត់ចេញ។</small>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-close-modal" data-translate="cancel">បោះបង់</button>
+          <button type="submit" class="btn btn-success" data-translate="save">រក្សាទុក</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- C. MODAL: ADD/EDIT CUSTOMER -->
+  <div class="modal" id="modal-customer">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="customer-modal-title" data-translate="addNewCustomer">បន្ថែមអតិថិជនថ្មី</h3>
+        <button class="modal-close-btn">&times;</button>
+      </div>
+      <form id="customer-form">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="cust-name" data-translate="customerName">ឈ្មោះអតិថិជន</label>
+            <input type="text" class="form-control" id="cust-name" required>
+          </div>
+          <div class="form-group">
+            <label for="cust-phone" data-translate="phone">លេខទូរស័ព្ទ</label>
+            <input type="text" class="form-control" id="cust-phone" required>
+          </div>
+          <div class="form-group">
+            <label for="cust-delivery-location" data-translate="deliveryLocation">ទីតាំងដឹកជញ្ជូន (ជាជម្រើស)</label>
+            <input type="text" class="form-control" id="cust-delivery-location" placeholder="ឧ. GPS, ជិតសាលារៀន, ផ្លូវ 105...">
+          </div>
+          <div class="form-group">
+            <label for="cust-address" data-translate="address">អាសយដ្ឋាន (ជាជម្រើស)</label>
+            <input type="text" class="form-control" id="cust-address">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-close-modal" data-translate="cancel">បោះបង់</button>
+          <button type="submit" class="btn btn-primary" data-translate="save">រក្សាទុក</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- C.0. MODAL: CUSTOMER PROFILE & PURCHASE HISTORY -->
+  <div class="modal" id="modal-customer-profile">
+    <div class="modal-content" style="max-width: 750px;">
+      <div class="modal-header">
+        <h3 data-translate="customerProfile">ប្រវត្តិរូប និងការបញ្ជាទិញរបស់អតិថិជន</h3>
+        <button class="modal-close-btn">&times;</button>
+      </div>
+      <div class="modal-body" style="padding-top: 16px;">
+        <!-- Profile Header Details Grid -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; background: rgba(255,255,255,0.03); padding: 16px; border-radius: 12px; border: 1px solid var(--border-color);">
+          <div>
+            <p style="margin-bottom: 8px; font-size: 14px;"><strong>ឈ្មោះ៖</strong> <span id="prof-name"></span></p>
+            <p style="margin-bottom: 8px; font-size: 14px;"><strong>លេខទូរស័ព្ទ៖</strong> <span id="prof-phone"></span></p>
+            <p style="margin-bottom: 0; font-size: 14px;"><strong>ទីតាំងដឹកជញ្ជូន៖</strong> <span id="prof-location" class="text-success"></span></p>
+          </div>
+          <div>
+            <p style="margin-bottom: 8px; font-size: 14px;"><strong>អាសយដ្ឋាន៖</strong> <span id="prof-address"></span></p>
+            <p style="margin-bottom: 8px; font-size: 14px;"><strong>ប្រតិបត្តិការទិញ៖</strong> <strong id="prof-tx-count" class="text-primary"></strong> ដង</p>
+            <p style="margin-bottom: 0; font-size: 14px;"><strong>ចំណាយសរុប៖</strong> <strong id="prof-total-spent" class="text-success"></strong></p>
+          </div>
+        </div>
+        
+        <h4 style="margin-bottom: 12px; font-size: 14px; text-transform: uppercase; color: var(--accent-light);" data-translate="purchaseHistory">ប្រវត្តិទិញទំនិញ</h4>
+        
+        <!-- History Table -->
+        <div class="table-responsive" style="max-height: 280px; overflow-y: auto; margin-top: 0;">
+          <table class="table-custom">
+            <thead>
+              <tr>
+                <th>Invoice ID</th>
+                <th data-translate="date">កាលបរិច្ឆេទ</th>
+                <th data-translate="purchasedProducts">ទំនិញបញ្ជាទិញ</th>
+                <th data-translate="totalPayable">តម្លៃសរុប</th>
+                <th data-translate="deliveryStatus">ស្ថានភាព</th>
+                <th data-translate="actions">សកម្មភាព</th>
+              </tr>
+            </thead>
+            <tbody id="prof-history-tbody">
+              <!-- Populated dynamically via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary btn-close-modal" data-translate="close">បិទ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- C.1. MODAL: ADD/EDIT DISTRIBUTOR -->
+  <div class="modal" id="modal-distributor">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="distributor-modal-title" data-translate="addNewDistributor">បន្ថែមដេប៉ូថ្មី</h3>
+        <button class="modal-close-btn">&times;</button>
+      </div>
+      <form id="distributor-form">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="dist-name" data-translate="distributorName">ឈ្មោះដេប៉ូ/តំណាងចែកចាយ</label>
+            <input type="text" class="form-control" id="dist-name" required>
+          </div>
+          <div class="form-group">
+            <label for="dist-contact" data-translate="contactPerson">អ្នកទទួលខុសត្រូវ</label>
+            <input type="text" class="form-control" id="dist-contact" required>
+          </div>
+          <div class="form-group">
+            <label for="dist-phone" data-translate="phone">លេខទូរស័ព្ទ</label>
+            <input type="text" class="form-control" id="dist-phone" required>
+          </div>
+          <div class="form-group">
+            <label for="dist-address" data-translate="address">អាសយដ្ឋាន (ជាជម្រើស)</label>
+            <input type="text" class="form-control" id="dist-address">
+          </div>
+          <div class="form-group">
+            <label for="dist-credit" data-translate="creditLimit">ដែនកំណត់ឥណទាន ($)</label>
+            <input type="number" step="0.01" min="0" class="form-control" id="dist-credit" value="1000" required>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-close-modal" data-translate="cancel">បោះបង់</button>
+          <button type="submit" class="btn btn-primary" data-translate="save">រក្សាទុក</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- C.2. MODAL: DISTRIBUTOR DEBT REPAYMENT -->
+  <div class="modal" id="modal-repay-debt">
+    <div class="modal-content" style="max-width: 400px;">
+      <div class="modal-header">
+        <h3 data-translate="repayDebtTitle">ទូទាត់បំណុលដេប៉ូ</h3>
+        <button class="modal-close-btn">&times;</button>
+      </div>
+      <form id="repay-debt-form">
+        <div class="modal-body">
+          <p style="margin-bottom: 16px; font-size: 14px;">
+            ដេប៉ូ៖ <strong id="repay-dist-name"></strong><br>
+            បំណុលសរុប៖ <strong id="repay-current-debt" class="text-danger"></strong>
+          </p>
+          <div class="form-group">
+            <label for="repay-amount" data-translate="paymentAmount">ចំនួនប្រាក់សង ($)</label>
+            <input type="number" step="0.01" min="0.01" class="form-control" id="repay-amount" placeholder="0.00" required>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-close-modal" data-translate="cancel">បោះបង់</button>
+          <button type="submit" class="btn btn-success" data-translate="save">រក្សាទុក</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- C.3. MODAL: UPDATE DELIVERY STATUS -->
+  <div class="modal" id="modal-update-delivery">
+    <div class="modal-content" style="max-width: 450px;">
+      <div class="modal-header">
+        <h3 data-translate="updateStatus">ធ្វើបច្ចុប្បន្នភាពស្ថានភាពដឹកជញ្ជូន</h3>
+        <button class="modal-close-btn">&times;</button>
+      </div>
+      <form id="update-delivery-form">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="update-del-status" data-translate="deliveryStatus">ស្ថានភាពដឹកជញ្ជូន</label>
+            <select class="form-control" id="update-del-status">
+              <option value="pending" data-translate="statusPending">កំពុងរៀបចំ (Pending)</option>
+              <option value="in_transit" data-translate="statusInTransit">កំពុងដឹកជញ្ជូន (In Transit)</option>
+              <option value="delivered" data-translate="statusDelivered">បានដឹកជញ្ជូន (Delivered)</option>
+              <option value="cancelled" data-translate="statusCancelled">បានបោះបង់ (Cancelled)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="update-del-carrier" data-translate="deliveryPartner">ក្រុមហ៊ុនដឹកជញ្ជូន</label>
+            <input type="text" class="form-control" id="update-del-carrier">
+          </div>
+          <div class="form-group">
+            <label for="update-del-tracking" data-translate="trackingNo">លេខកូដតាមដានទំនិញ</label>
+            <input type="text" class="form-control" id="update-del-tracking">
+          </div>
+          <div class="form-group">
+            <label for="update-del-estdate" data-translate="estDeliveryDate">ថ្ងៃដឹកជញ្ជូនប៉ាន់ស្មាន</label>
+            <input type="date" class="form-control" id="update-del-estdate">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-close-modal" data-translate="cancel">បោះបង់</button>
+          <button type="submit" class="btn btn-primary" data-translate="save">រក្សាទុក</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- D. MODAL: RECEIPT VISUALIZER & PRINT -->
+  <div class="modal" id="modal-receipt">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 data-translate="receiptTitle">វិក្កយបត្រ</h3>
+        <button class="modal-close-btn">&times;</button>
+      </div>
+      <div class="modal-body" id="receipt-modal-body" style="padding: 0; max-height: 480px; overflow-y: auto;">
+        <!-- Filled dynamically via JS -->
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary btn-close-modal" data-translate="close">បិទ</button>
+        <button type="button" class="btn btn-primary" id="btn-save-receipt-img">
+          <i class="fas fa-image"></i>
+          <span data-translate="saveAsImage">រក្សាទុកជារូបភាព</span>
+        </button>
+        <button type="button" class="btn btn-success" id="btn-print-receipt">
+          <i class="fas fa-print"></i>
+          <span data-translate="printReceipt">បោះពុម្ពវិក្កយបត្រ</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast alerts notification container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- ==========================================
+       APPLICATION JS SCRIPT MODULES
+       ========================================== -->
+  <!-- HTML to Image converter library html2canvas -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <!-- Supabase JS Client Library -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/translations.js?v=1.1"></script>
+  <script src="js/db.js?v=1.1"></script>
+  <script src="js/ui.js?v=1.1"></script>
+  <script src="js/dashboard.js?v=1.1"></script>
+  <script src="js/pos.js?v=1.1"></script>
+  <script src="js/products.js?v=1.1"></script>
+  <script src="js/customers.js?v=1.1"></script>
+  <script src="js/distributors.js?v=1.1"></script>
+  <script src="js/deliveries.js?v=1.1"></script>
+  <script src="js/reports.js?v=1.1"></script>
+  <script src="js/settings.js?v=1.1"></script>
+  
+  <!-- Main application startup and clock ticker -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Start live clock ticker
+      function startClock() {
+        const clockEl = document.getElementById("live-clock");
+        if (!clockEl) return;
+
+        setInterval(() => {
+          const now = new Date();
+          
+          const options = { 
+            weekday: 'long', 
+            year: 'numeric', 
+            month: 'long', 
+            day: 'numeric',
+            hour: '2-digit', 
+            minute: '2-digit', 
+            second: '2-digit',
+            hour12: true 
+          };
+          
+          // Format clock based on current translation
+          const localeStr = currentLang === "kh" ? "km-KH" : "en-US";
+          clockEl.textContent = now.toLocaleString(localeStr, options);
+        }, 1000);
+      }
+      
+      startClock();
+      
+      // Initialize view with server-persisted database file
+      db.initializeAsync()
+        .then(() => {
+          switchView("dashboard");
+        })
+        .catch(err => {
+          console.warn("Server DB init failed, using local storage fallback:", err);
+          switchView("dashboard");
+        });
+    });
+  </script>
+</body>
+</html>
